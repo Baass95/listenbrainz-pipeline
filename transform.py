@@ -38,3 +38,16 @@ for element in listens:
         listens_filtered.append(element)
         
 print(len(listens)-len(listens_filtered))
+
+# Profiling
+keys = listens_filtered[0].keys()
+keys_none = dict.fromkeys(keys,0)
+n_rows = len(listens_filtered)
+for element in listens_filtered:
+    for key in keys:
+        if element[key] is None:
+            keys_none[key] +=1
+
+print(f"Total number of listens {n_rows}")
+for key in keys_none:
+    print(f"{key} | None : {keys_none[key]} | Ratio : {100*keys_none[key]/n_rows:.2f} %")
