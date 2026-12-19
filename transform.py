@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 from datetime import datetime, timezone
+import pyarrow as pa
+import pyarrow.parquet as pq
 folder = Path("data/raw")
 
 file_json = list(folder.rglob("*.json"))
@@ -51,3 +53,16 @@ for element in listens_filtered:
 print(f"Total number of listens {n_rows}")
 for key in keys_none:
     print(f"{key} | None : {keys_none[key]} | Ratio : {100*keys_none[key]/n_rows:.2f} %")
+
+# 
+
+listens_table = pa.Table.from_pylist(listens_filtered)
+print(listens_table.schema)
+
+folder_clean = Path("data","clean")
+folder_clean.mkdir(parents=True, exist_ok=True)
+clean_file = folder_clean / "listens.parquet"
+pq.write_table(listens_table,clean_file)
+
+print(clean_file)
+print(listens_table.num_rows)
